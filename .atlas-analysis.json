@@ -1,0 +1,107 @@
+{
+  "projectType": "sdk-library",
+  "projectName": "Lumidot",
+  "projectDescription": "Dot-grid loading animations for React. Tiny, flexible, beautiful.",
+  "theme": "palm",
+  "primaryColor": "#93c5fd",
+  "lightColor": "#bfdbfe",
+  "darkColor": "#3b82f6",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/patterns",
+              "concepts/variants",
+              "concepts/animation-modes",
+              "concepts/accessibility"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/customization",
+              "guides/grid-configuration",
+              "guides/animation-control"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Component",
+            "pages": [
+              "api/lumidot"
+            ]
+          },
+          {
+            "group": "Types",
+            "pages": [
+              "api/types"
+            ]
+          },
+          {
+            "group": "Constants",
+            "pages": [
+              "api/constants"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Examples",
+        "groups": [
+          {
+            "group": "Pattern Examples",
+            "pages": [
+              "examples/solo-patterns",
+              "examples/line-patterns",
+              "examples/shape-patterns",
+              "examples/wave-patterns"
+            ]
+          },
+          {
+            "group": "Use Cases",
+            "pages": [
+              "examples/basic-loading",
+              "examples/custom-styling",
+              "examples/responsive-design"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "36 customizable animation patterns",
+    "20 color variants with glow effects",
+    "Flexible grid configuration (rows/cols)",
+    "Wave and sequence animation modes",
+    "Built-in accessibility support",
+    "Tiny bundle size with zero dependencies"
+  ],
+  "publicApiSurface": [
+    "Lumidot (component)",
+    "LumidotProps (interface)",
+    "LumidotVariant (type)",
+    "LumidotPattern (type)",
+    "LumidotDirection (type)",
+    "PATTERN_NAMES (constant)",
+    "COLORS (constant)",
+    "SYNC_PATTERNS (constant)",
+    "WAVE_DIRECTIONS (constant)"
+  ]
+}
