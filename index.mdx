@@ -1,97 +1,207 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+mode: "custom"
 ---
 
-## Setting up
+<div className="relative bg-gradient-to-br from-[#0f1117] via-[#1a1d27] to-[#0f1117] dark:bg-gradient-to-br dark:from-[#0f1117] dark:via-[#1a1d27] dark:to-[#0f1117] py-20 overflow-hidden">
+  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_#93c5fd20,transparent_50%)]"></div>
+  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_#3b82f620,transparent_50%)]"></div>
+  
+  <div className="relative max-w-6xl mx-auto px-6 lg:px-8">
+    <div className="grid lg:grid-cols-12 gap-12 items-center">
+      <div className="lg:col-span-7">
+        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white dark:text-white mb-6">
+          Lumidot
+        </h1>
+        <p className="text-xl sm:text-2xl text-gray-300 dark:text-gray-300 max-w-2xl mb-8">
+          Dot-grid loading animations for React. Tiny, flexible, beautiful.
+        </p>
+        <div className="flex flex-wrap gap-4">
+          <a
+            href="/quickstart"
+            className="inline-flex items-center px-6 py-3 bg-[#93c5fd] hover:bg-[#bfdbfe] text-gray-900 font-semibold rounded-lg transition-colors"
+          >
+            Get started
+          </a>
+          <a
+            href="/api/lumidot"
+            className="inline-flex items-center px-6 py-3 border border-white/30 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg transition-colors"
+          >
+            API reference
+          </a>
+        </div>
+      </div>
+      <div className="lg:col-span-5 flex items-center justify-center">
+        <div className="w-full max-w-md p-8 bg-[#1a1d27]/50 dark:bg-[#1a1d27]/50 border border-[#27272a] dark:border-[#27272a] rounded-2xl backdrop-blur-sm">
+          <div className="text-center">
+            <div className="inline-flex flex-col gap-6">
+              <div className="flex gap-2 justify-center">
+                <div className="w-3 h-3 rounded-full bg-[#93c5fd] animate-pulse" style={{animationDelay: '0s'}}></div>
+                <div className="w-3 h-3 rounded-full bg-[#93c5fd] animate-pulse" style={{animationDelay: '0.1s'}}></div>
+                <div className="w-3 h-3 rounded-full bg-[#93c5fd] animate-pulse" style={{animationDelay: '0.2s'}}></div>
+              </div>
+              <div className="flex gap-2 justify-center">
+                <div className="w-3 h-3 rounded-full bg-[#93c5fd] animate-pulse" style={{animationDelay: '0.3s'}}></div>
+                <div className="w-3 h-3 rounded-full bg-[#93c5fd] animate-pulse" style={{animationDelay: '0.4s'}}></div>
+                <div className="w-3 h-3 rounded-full bg-[#93c5fd] animate-pulse" style={{animationDelay: '0.5s'}}></div>
+              </div>
+              <div className="flex gap-2 justify-center">
+                <div className="w-3 h-3 rounded-full bg-[#93c5fd] animate-pulse" style={{animationDelay: '0.6s'}}></div>
+                <div className="w-3 h-3 rounded-full bg-[#93c5fd] animate-pulse" style={{animationDelay: '0.7s'}}></div>
+                <div className="w-3 h-3 rounded-full bg-[#93c5fd] animate-pulse" style={{animationDelay: '0.8s'}}></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-Get your documentation site up and running in minutes.
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Quick start</h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">Get up and running with Lumidot in seconds</p>
+  
+  <Steps>
+    <Step title="Install the package">
+      Install Lumidot using your preferred package manager:
+      
+      ```bash npm
+      npm install lumidot
+      ```
+      
+      ```bash yarn
+      yarn add lumidot
+      ```
+      
+      ```bash pnpm
+      pnpm add lumidot
+      ```
+    </Step>
+    
+    <Step title="Import and use">
+      Import the Lumidot component and add it to your React app:
+      
+      ```tsx
+      import { Lumidot } from 'lumidot';
 
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
+      function App() {
+        return <Lumidot />;
+      }
+      ```
+    </Step>
+    
+    <Step title="Customize">
+      Customize the pattern, color, and grid size:
+      
+      ```tsx
+      <Lumidot 
+        pattern="wave-lr" 
+        variant="blue" 
+        rows={5} 
+        cols={5} 
+      />
+      ```
+    </Step>
+  </Steps>
+</div>
 
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
-  </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
-  </Card>
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Explore by topic</h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">Learn about Lumidot's features and capabilities</p>
+  
+  <CardGroup cols={3}>
     <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
+      title="Patterns"
+      icon="grid"
+      href="/concepts/patterns"
+    >
+      36 animation patterns from solo dots to complex waves
+    </Card>
+    <Card
+      title="Variants"
+      icon="palette"
+      href="/concepts/variants"
+    >
+      20 color variants with customizable glow effects
+    </Card>
+    <Card
+      title="Animation modes"
+      icon="play"
+      href="/concepts/animation-modes"
+    >
+      Wave and sequence modes for different effects
+    </Card>
+    <Card
+      title="Grid configuration"
+      icon="table-cells"
+      href="/guides/grid-configuration"
+    >
+      Customize rows, columns, and dot sizing
+    </Card>
+    <Card
+      title="Animation control"
+      icon="sliders"
+      href="/guides/animation-control"
+    >
+      Control duration, direction, and timing
+    </Card>
+    <Card
+      title="Accessibility"
+      icon="universal-access"
+      href="/concepts/accessibility"
+    >
+      Built-in support for prefers-reduced-motion
+    </Card>
+  </CardGroup>
+</div>
 
-## Create beautiful pages
+<div className="mt-16 mb-16 max-w-5xl mx-auto px-6">
+  <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Examples</h2>
+  <p className="text-base text-gray-600 dark:text-gray-400 mb-8">See Lumidot in action with real-world examples</p>
+  
+  <CardGroup cols={2}>
+    <Card
+      title="Solo patterns"
+      icon="circle-dot"
+      href="/examples/solo-patterns"
+    >
+      Single dot animations and minimal patterns
+    </Card>
+    <Card
+      title="Line patterns"
+      icon="minus"
+      href="/examples/line-patterns"
+    >
+      Horizontal, vertical, and diagonal line animations
+    </Card>
+    <Card
+      title="Shape patterns"
+      icon="shapes"
+      href="/examples/shape-patterns"
+    >
+      L-shapes, T-shapes, and corner patterns
+    </Card>
+    <Card
+      title="Wave patterns"
+      icon="water"
+      href="/examples/wave-patterns"
+    >
+      Directional wave animations across the grid
+    </Card>
+  </CardGroup>
+</div>
 
-Everything you need to create world-class documentation.
-
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<div className="mt-20 mb-16 max-w-5xl mx-auto px-6">
+  <div className="p-8 bg-gradient-to-br from-[#93c5fd]/10 to-[#3b82f6]/10 dark:from-[#93c5fd]/10 dark:to-[#3b82f6]/10 border border-[#93c5fd]/20 dark:border-[#93c5fd]/20 rounded-2xl">
+    <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">Ready to get started?</h2>
+    <p className="text-base text-gray-600 dark:text-gray-400 mb-6 max-w-2xl">
+      Follow our quickstart guide to add beautiful loading animations to your React app in minutes.
+    </p>
+    <a
+      href="/quickstart"
+      className="inline-flex items-center px-6 py-3 bg-[#93c5fd] hover:bg-[#bfdbfe] text-gray-900 font-semibold rounded-lg transition-colors"
+    >
+      Get started
+    </a>
+  </div>
+</div>

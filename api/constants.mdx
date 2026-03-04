@@ -1,0 +1,223 @@
+---
+title: "Constants"
+description: "Exported constants and their values"
+---
+
+## PATTERN_NAMES
+
+A readonly array containing all available pattern names.
+
+```typescript
+const PATTERN_NAMES: readonly [
+  "solo-center",
+  "solo-tl",
+  "solo-br",
+  "line-h-top",
+  "line-h-mid",
+  "line-h-bot",
+  "line-v-left",
+  "line-v-mid",
+  "line-v-right",
+  "line-diag-1",
+  "line-diag-2",
+  "corners-only",
+  "corners-sync",
+  "plus-hollow",
+  "l-tl",
+  "l-tr",
+  "l-bl",
+  "l-br",
+  "t-top",
+  "t-bot",
+  "t-left",
+  "t-right",
+  "duo-h",
+  "duo-v",
+  "duo-diag",
+  "frame",
+  "frame-sync",
+  "sparse-1",
+  "sparse-2",
+  "sparse-3",
+  "wave-lr",
+  "wave-rl",
+  "wave-tb",
+  "wave-bt",
+  "spiral",
+  "all"
+];
+```
+
+### Usage
+
+Use this constant to iterate over all available patterns or to validate pattern names:
+
+```typescript
+import { PATTERN_NAMES } from 'lumidot';
+
+// Check if a pattern is valid
+const isValidPattern = (pattern: string): boolean => {
+  return PATTERN_NAMES.includes(pattern as any);
+};
+
+// Iterate over all patterns
+PATTERN_NAMES.forEach(pattern => {
+  console.log(pattern);
+});
+```
+
+---
+
+## COLORS
+
+A readonly object mapping color variant names to their hex color values.
+
+```typescript
+const COLORS: {
+  readonly amber: "#fcd34d";
+  readonly blue: "#93c5fd";
+  readonly cyan: "#67e8f9";
+  readonly emerald: "#6ee7b7";
+  readonly fuchsia: "#f0abfc";
+  readonly green: "#86efac";
+  readonly indigo: "#a5b4fc";
+  readonly lime: "#bef264";
+  readonly orange: "#fdba74";
+  readonly pink: "#f9a8d4";
+  readonly purple: "#d8b4fe";
+  readonly red: "#fca5a5";
+  readonly rose: "#fda4af";
+  readonly sky: "#7dd3fc";
+  readonly slate: "#cbd5e1";
+  readonly teal: "#5eead4";
+  readonly violet: "#c4b5fd";
+  readonly white: "#ffffff";
+  readonly black: "#000000";
+  readonly yellow: "#fde047";
+};
+```
+
+### Color Values
+
+| Variant | Hex Value | Preview |
+|---------|-----------|----------|
+| amber | `#fcd34d` | <span style="color: #fcd34d">●</span> |
+| blue | `#93c5fd` | <span style="color: #93c5fd">●</span> |
+| cyan | `#67e8f9` | <span style="color: #67e8f9">●</span> |
+| emerald | `#6ee7b7` | <span style="color: #6ee7b7">●</span> |
+| fuchsia | `#f0abfc` | <span style="color: #f0abfc">●</span> |
+| green | `#86efac` | <span style="color: #86efac">●</span> |
+| indigo | `#a5b4fc` | <span style="color: #a5b4fc">●</span> |
+| lime | `#bef264` | <span style="color: #bef264">●</span> |
+| orange | `#fdba74` | <span style="color: #fdba74">●</span> |
+| pink | `#f9a8d4` | <span style="color: #f9a8d4">●</span> |
+| purple | `#d8b4fe` | <span style="color: #d8b4fe">●</span> |
+| red | `#fca5a5` | <span style="color: #fca5a5">●</span> |
+| rose | `#fda4af` | <span style="color: #fda4af">●</span> |
+| sky | `#7dd3fc` | <span style="color: #7dd3fc">●</span> |
+| slate | `#cbd5e1` | <span style="color: #cbd5e1">●</span> |
+| teal | `#5eead4` | <span style="color: #5eead4">●</span> |
+| violet | `#c4b5fd` | <span style="color: #c4b5fd">●</span> |
+| white | `#ffffff` | <span style="color: #ffffff">●</span> |
+| black | `#000000` | <span style="color: #000000">●</span> |
+| yellow | `#fde047` | <span style="color: #fde047">●</span> |
+
+### Usage
+
+```typescript
+import { COLORS } from 'lumidot';
+
+// Get a specific color
+const blueColor = COLORS.blue; // "#93c5fd"
+
+// Use in custom styling
+const customStyle = {
+  backgroundColor: COLORS.purple,
+  boxShadow: `0 0 10px ${COLORS.purple}`,
+};
+```
+
+---
+
+## SYNC_PATTERNS
+
+A `Set` containing pattern names that use synchronized (simultaneous) animations rather than sequential animations.
+
+```typescript
+const SYNC_PATTERNS: Set<string> = new Set([
+  "corners-sync",
+  "frame-sync"
+]);
+```
+
+### Patterns in Set
+
+- `corners-sync`: All four corners animate simultaneously
+- `frame-sync`: The entire frame/perimeter animates simultaneously
+
+### Usage
+
+```typescript
+import { SYNC_PATTERNS } from 'lumidot';
+
+// Check if a pattern is synchronized
+const isSyncPattern = (pattern: string): boolean => {
+  return SYNC_PATTERNS.has(pattern);
+};
+
+console.log(isSyncPattern('corners-sync')); // true
+console.log(isSyncPattern('corners-only')); // false
+```
+
+---
+
+## WAVE_DIRECTIONS
+
+A readonly object mapping wave pattern names to their internal direction codes.
+
+```typescript
+const WAVE_DIRECTIONS: {
+  readonly "wave-lr": "lr";
+  readonly "wave-rl": "rl";
+  readonly "wave-tb": "tb";
+  readonly "wave-bt": "bt";
+};
+```
+
+### Mappings
+
+| Pattern | Direction Code | Description |
+|---------|----------------|-------------|
+| `wave-lr` | `lr` | Wave from left to right |
+| `wave-rl` | `rl` | Wave from right to left |
+| `wave-tb` | `tb` | Wave from top to bottom |
+| `wave-bt` | `bt` | Wave from bottom to top |
+
+### Usage
+
+```typescript
+import { WAVE_DIRECTIONS } from 'lumidot';
+
+// Get direction code for a wave pattern
+const direction = WAVE_DIRECTIONS['wave-lr']; // "lr"
+
+// Check if a pattern is a wave pattern
+const isWavePattern = (pattern: string): boolean => {
+  return pattern in WAVE_DIRECTIONS;
+};
+```
+
+---
+
+## Import
+
+All constants can be imported from the main package:
+
+```typescript
+import { 
+  PATTERN_NAMES, 
+  COLORS, 
+  SYNC_PATTERNS, 
+  WAVE_DIRECTIONS 
+} from 'lumidot';
+```

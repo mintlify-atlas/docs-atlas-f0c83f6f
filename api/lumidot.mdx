@@ -1,0 +1,179 @@
+---
+title: "Lumidot"
+description: "The main Lumidot component for creating dot-grid loading animations"
+---
+
+## Lumidot
+
+The `Lumidot` component is a React component that creates customizable dot-grid loading animations with various patterns, colors, and animation styles.
+
+### Import
+
+```tsx
+import { Lumidot } from 'lumidot';
+```
+
+### Usage
+
+```tsx
+<Lumidot 
+  variant="blue" 
+  pattern="wave-lr" 
+  rows={3} 
+  cols={3} 
+  glow={8} 
+  scale={1} 
+  duration={0.7} 
+  direction="ltr" 
+/>
+```
+
+### Props
+
+The `Lumidot` component accepts all props from the `LumidotProps` interface:
+
+<ParamField path="variant" type="LumidotVariant" default="blue">
+  The color variant for the dots. Must be one of the predefined color names from the `COLORS` constant.
+  
+  Available variants: `amber`, `blue`, `cyan`, `emerald`, `fuchsia`, `green`, `indigo`, `lime`, `orange`, `pink`, `purple`, `red`, `rose`, `sky`, `slate`, `teal`, `violet`, `white`, `black`, `yellow`
+</ParamField>
+
+<ParamField path="pattern" type="LumidotPattern" default="all">
+  The animation pattern to use. Determines which dots animate and in what sequence.
+  
+  Available patterns:
+  - Solo patterns: `solo-center`, `solo-tl`, `solo-br`
+  - Line patterns: `line-h-top`, `line-h-mid`, `line-h-bot`, `line-v-left`, `line-v-mid`, `line-v-right`, `line-diag-1`, `line-diag-2`
+  - Corner patterns: `corners-only`, `corners-sync`
+  - Shape patterns: `plus-hollow`, `l-tl`, `l-tr`, `l-bl`, `l-br`, `t-top`, `t-bot`, `t-left`, `t-right`
+  - Duo patterns: `duo-h`, `duo-v`, `duo-diag`
+  - Frame patterns: `frame`, `frame-sync`
+  - Sparse patterns: `sparse-1`, `sparse-2`, `sparse-3`
+  - Wave patterns: `wave-lr`, `wave-rl`, `wave-tb`, `wave-bt`
+  - Other: `spiral`, `all`
+</ParamField>
+
+<ParamField path="rows" type="number" default="3">
+  The number of rows in the dot grid. Must be a positive integer.
+</ParamField>
+
+<ParamField path="cols" type="number" default="3">
+  The number of columns in the dot grid. Must be a positive integer.
+</ParamField>
+
+<ParamField path="glow" type="number" default="8">
+  The intensity of the glow effect around active dots. Set to `0` to disable glow. Higher values create a stronger glow effect.
+</ParamField>
+
+<ParamField path="scale" type="number" default="1">
+  The scale factor for the entire component. The base size is 20px, so `scale={2}` would make the component 40px.
+</ParamField>
+
+<ParamField path="duration" type="number" default="0.7">
+  The animation duration in seconds. Affects the speed of wave animations and transitions.
+</ParamField>
+
+<ParamField path="direction" type="LumidotDirection" default="ltr">
+  The direction of wave animations. 
+  
+  Available directions:
+  - `ltr`: Left to right
+  - `rtl`: Right to left
+  - `ttb`: Top to bottom
+  - `btt`: Bottom to top
+</ParamField>
+
+<ParamField path="className" type="string">
+  Additional CSS class name(s) to apply to the root element.
+</ParamField>
+
+<ParamField path="style" type="CSSProperties">
+  Inline styles to apply to the root element. Type from `react`.
+</ParamField>
+
+<ParamField path="testId" type="string">
+  The value for the `data-testid` attribute, useful for testing.
+</ParamField>
+
+### Ref
+
+The `Lumidot` component is a `forwardRef` component that forwards the ref to the root `<span>` element:
+
+```tsx
+const ref = useRef<HTMLSpanElement>(null);
+
+<Lumidot ref={ref} variant="purple" pattern="wave-lr" />
+```
+
+### Accessibility
+
+The component renders with the following accessibility attributes:
+- `role="status"`: Indicates the element contains status information
+- `aria-label="Loading"`: Provides a text alternative for screen readers
+
+### Data Attributes
+
+The component exposes several data attributes for styling and testing purposes:
+
+- `data-lumidot`: Present on the root element
+- `data-lumidot-pattern`: The current pattern name
+- `data-lumidot-variant`: The current color variant
+- `data-lumidot-rows`: The number of rows
+- `data-lumidot-cols`: The number of columns
+- `data-lumidot-direction`: The animation direction
+- `data-lumidot-mode`: Either "sequence" or "wave" based on the pattern type
+- `data-lumidot-dot`: Present on each individual dot element
+- `data-lumidot-dot-active`: Boolean indicating if a dot is currently active
+
+### Examples
+
+#### Basic Usage
+
+```tsx
+<Lumidot variant="blue" pattern="all" />
+```
+
+#### Wave Animation
+
+```tsx
+<Lumidot 
+  variant="emerald" 
+  pattern="wave-lr" 
+  direction="ltr"
+  duration={1.2}
+/>
+```
+
+#### Custom Grid Size
+
+```tsx
+<Lumidot 
+  variant="purple" 
+  pattern="spiral" 
+  rows={5} 
+  cols={5}
+  scale={1.5}
+/>
+```
+
+#### No Glow Effect
+
+```tsx
+<Lumidot 
+  variant="red" 
+  pattern="corners-sync" 
+  glow={0}
+/>
+```
+
+### TypeScript
+
+The component is fully typed with TypeScript. Import the types:
+
+```tsx
+import type { LumidotProps } from 'lumidot';
+
+const MyComponent = (props: LumidotProps) => {
+  return <Lumidot {...props} />;
+};
+```

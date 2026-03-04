@@ -1,0 +1,128 @@
+---
+title: Introduction
+description: Dot-grid loading animations for React. Tiny, flexible, beautiful.
+---
+
+Lumidot is a lightweight React component library that provides beautiful dot-grid loading animations with 36 unique patterns and 20 color variants.
+
+## What is Lumidot?
+
+Lumidot delivers elegant, customizable loading animations using a flexible dot-grid system. Each animation is rendered as a grid of glowing dots that pulse, wave, or sequence through various patterns—perfect for loading states, transitions, or visual feedback in your React applications.
+
+```tsx
+import { Lumidot } from 'lumidot';
+
+function App() {
+  return <Lumidot variant="blue" pattern="wave-lr" />;
+}
+```
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="36 Patterns" icon="grid">
+    Solo dots, lines, corners, frames, waves, spirals, and more—organized into intuitive categories for quick discovery.
+  </Card>
+  
+  <Card title="20 Color Variants" icon="palette">
+    Pre-configured colors from amber to yellow, including pastels, primaries, and neutrals. Custom colors supported via CSS.
+  </Card>
+  
+  <Card title="Tiny Bundle" icon="feather">
+    Zero dependencies beyond React. Optimized build with tree-shaking support and minimal runtime overhead.
+  </Card>
+  
+  <Card title="Accessible by Default" icon="universal-access">
+    Respects `prefers-reduced-motion`, includes ARIA labels, and degrades gracefully without JavaScript.
+  </Card>
+</CardGroup>
+
+## Animation Modes
+
+Lumidot automatically selects the appropriate animation mode based on your chosen pattern:
+
+<Tabs>
+  <Tab title="Wave Mode">
+    Continuous pulsing animation where dots light up in sequence across the grid. Controlled by the `duration` and `direction` props.
+
+    ```tsx
+    <Lumidot pattern="all" direction="ltr" duration={0.7} />
+    ```
+
+    Used by patterns like `all`, `wave-lr`, `wave-rl`, `wave-tb`, `wave-bt`, and most static layouts.
+  </Tab>
+  
+  <Tab title="Sequence Mode">
+    Frame-by-frame animation that cycles through distinct dot configurations. Perfect for multi-state patterns.
+
+    ```tsx
+    <Lumidot pattern="corners-only" />
+    <Lumidot pattern="spiral" />
+    ```
+
+    Used by patterns like `corners-only`, `plus-hollow`, and `spiral`.
+  </Tab>
+</Tabs>
+
+## When to Use Lumidot
+
+<AccordionGroup>
+  <Accordion title="Loading States">
+    Replace generic spinners with branded, on-theme loaders that match your design system.
+    
+    ```tsx
+    {isLoading && <Lumidot variant="indigo" pattern="frame" />}
+    ```
+  </Accordion>
+  
+  <Accordion title="AI & Processing Indicators">
+    Show activity during async operations like API calls, AI generation, or data processing.
+    
+    ```tsx
+    <Lumidot pattern="wave-lr" variant="cyan" rows={5} cols={5} />
+    ```
+  </Accordion>
+  
+  <Accordion title="Skeleton Screens">
+    Combine with layout components to create engaging placeholder states.
+    
+    ```tsx
+    <div className="card-skeleton">
+      <Lumidot pattern="solo-center" scale={2} />
+    </div>
+    ```
+  </Accordion>
+  
+  <Accordion title="Status Indicators">
+    Use static patterns or minimal animation to indicate background processes.
+    
+    ```tsx
+    <Lumidot pattern="solo-center" glow={12} duration={1.5} />
+    ```
+  </Accordion>
+</AccordionGroup>
+
+<Tip>
+  Explore all 36 patterns and 20 colors interactively at [lumidot.dev](https://lumidot.dev)
+</Tip>
+
+## Browser Support
+
+Lumidot works in all modern browsers that support:
+- CSS Grid
+- CSS Custom Properties
+- ES2020+
+
+This includes Chrome 88+, Firefox 87+, Safari 14+, and Edge 88+.
+
+## Next Steps
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Add Lumidot to your project with npm, yarn, or pnpm
+  </Card>
+  
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get your first animation running in under 2 minutes
+  </Card>
+</CardGroup>

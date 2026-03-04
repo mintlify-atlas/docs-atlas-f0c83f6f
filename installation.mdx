@@ -1,0 +1,200 @@
+---
+title: Installation
+description: Add Lumidot to your React project in seconds
+---
+
+## Package Manager
+
+Install Lumidot using your preferred package manager:
+
+<CodeGroup>
+```bash npm
+npm install lumidot
+```
+
+```bash yarn
+yarn add lumidot
+```
+
+```bash pnpm
+pnpm add lumidot
+```
+</CodeGroup>
+
+## Peer Dependencies
+
+Lumidot requires React 18 or later. If you don't have React installed yet:
+
+<CodeGroup>
+```bash npm
+npm install react react-dom
+```
+
+```bash yarn
+yarn add react react-dom
+```
+
+```bash pnpm
+pnpm add react react-dom
+```
+</CodeGroup>
+
+<Note>
+  Lumidot supports both React 18 and React 19. The library is marked as `'use client'` and works seamlessly with Next.js App Router and other React Server Components frameworks.
+</Note>
+
+## TypeScript Setup
+
+Lumidot is written in TypeScript and includes full type definitions out of the box. No additional `@types` packages are needed.
+
+### Type Imports
+
+Import types alongside the component:
+
+```tsx
+import { Lumidot } from 'lumidot';
+import type { LumidotProps, LumidotPattern, LumidotVariant } from 'lumidot';
+
+const MyLoader: React.FC<{ variant: LumidotVariant }> = ({ variant }) => {
+  return <Lumidot variant={variant} pattern="wave-lr" />;
+};
+```
+
+### Available Types
+
+```tsx
+import type {
+  LumidotProps,      // Component props interface
+  LumidotPattern,    // Union of 36 pattern names
+  LumidotVariant,    // Union of 20 color names
+  LumidotDirection,  // 'ltr' | 'rtl' | 'ttb' | 'btt'
+} from 'lumidot';
+```
+
+### Type-Safe Patterns and Colors
+
+Lumidot exports constants for runtime pattern and color validation:
+
+```tsx
+import { PATTERN_NAMES, COLORS } from 'lumidot';
+
+// All 36 pattern names as a readonly array
+const patterns = PATTERN_NAMES; // ['solo-center', 'solo-tl', ...]
+
+// All 20 colors as an object with hex values
+const colors = COLORS; // { amber: '#fcd34d', blue: '#93c5fd', ... }
+```
+
+<Tip>
+  Use `PATTERN_NAMES` to build pattern pickers or validation logic, and `COLORS` to access hex values for custom styling.
+</Tip>
+
+## Framework-Specific Notes
+
+<AccordionGroup>
+  <Accordion title="Next.js (App Router)">
+    Lumidot works out of the box with Next.js 13+ and the App Router. The component is already marked as `'use client'`.
+
+    ```tsx
+    // app/page.tsx or any client component
+    import { Lumidot } from 'lumidot';
+
+    export default function Page() {
+      return <Lumidot variant="blue" pattern="all" />;
+    }
+    ```
+
+    <Note>
+      If you're using Lumidot in a Server Component file, you'll need to either:
+      1. Import it in a Client Component (`'use client'`)
+      2. Dynamically import it with `next/dynamic`
+    </Note>
+  </Accordion>
+  
+  <Accordion title="Next.js (Pages Router)">
+    Works without any additional configuration:
+
+    ```tsx
+    // pages/index.tsx
+    import { Lumidot } from 'lumidot';
+
+    export default function Home() {
+      return <Lumidot variant="indigo" />;
+    }
+    ```
+  </Accordion>
+  
+  <Accordion title="Vite">
+    Lumidot is optimized for Vite with ESM and tree-shaking support:
+
+    ```tsx
+    // src/App.tsx
+    import { Lumidot } from 'lumidot';
+
+    function App() {
+      return <Lumidot pattern="wave-lr" />;
+    }
+    ```
+
+    No additional configuration needed.
+  </Accordion>
+  
+  <Accordion title="Create React App">
+    Import and use directly:
+
+    ```tsx
+    // src/App.js
+    import { Lumidot } from 'lumidot';
+
+    function App() {
+      return <Lumidot variant="cyan" />;
+    }
+    ```
+  </Accordion>
+  
+  <Accordion title="Remix">
+    Lumidot works with Remix's client-side rendering:
+
+    ```tsx
+    // app/routes/_index.tsx
+    import { Lumidot } from 'lumidot';
+
+    export default function Index() {
+      return <Lumidot pattern="spiral" />;
+    }
+    ```
+  </Accordion>
+</AccordionGroup>
+
+## Bundle Size
+
+Lumidot has zero runtime dependencies beyond React:
+
+- **Minified**: ~6KB
+- **Minified + Gzipped**: ~2.5KB
+
+The library supports tree-shaking, so importing only what you need keeps your bundle lean.
+
+<Warning>
+  Lumidot includes internal CSS for animations. This is automatically bundled and does not require separate CSS imports.
+</Warning>
+
+## Verification
+
+Verify your installation by importing and rendering the component:
+
+```tsx
+import { Lumidot } from 'lumidot';
+
+function Test() {
+  return <Lumidot />;
+}
+```
+
+If you see a blue pulsing 3x3 dot grid, you're all set!
+
+## Next Steps
+
+<Card title="Quickstart" icon="rocket" href="/quickstart">
+  Build your first loading animation in under 2 minutes
+</Card>

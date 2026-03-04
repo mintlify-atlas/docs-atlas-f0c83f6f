@@ -1,0 +1,225 @@
+---
+title: "Types"
+description: "TypeScript type definitions for Lumidot"
+---
+
+## LumidotProps
+
+The main props interface for the `Lumidot` component.
+
+```typescript
+interface LumidotProps {
+  variant?: LumidotVariant;
+  pattern?: LumidotPattern;
+  rows?: number;
+  cols?: number;
+  glow?: number;
+  scale?: number;
+  duration?: number;
+  direction?: LumidotDirection;
+  className?: string;
+  style?: CSSProperties;
+  testId?: string;
+}
+```
+
+### Fields
+
+<ResponseField name="variant" type="LumidotVariant" default="blue">
+  The color variant for the dots. See [LumidotVariant](#lumidotvariant) for available values.
+</ResponseField>
+
+<ResponseField name="pattern" type="LumidotPattern" default="all">
+  The animation pattern. See [LumidotPattern](#lumidotpattern) for available values.
+</ResponseField>
+
+<ResponseField name="rows" type="number" default="3">
+  Number of rows in the dot grid.
+</ResponseField>
+
+<ResponseField name="cols" type="number" default="3">
+  Number of columns in the dot grid.
+</ResponseField>
+
+<ResponseField name="glow" type="number" default="8">
+  Glow effect intensity. Set to `0` to disable.
+</ResponseField>
+
+<ResponseField name="scale" type="number" default="1">
+  Scale factor for the component size.
+</ResponseField>
+
+<ResponseField name="duration" type="number" default="0.7">
+  Animation duration in seconds.
+</ResponseField>
+
+<ResponseField name="direction" type="LumidotDirection" default="ltr">
+  Wave animation direction. See [LumidotDirection](#lumidotdirection) for available values.
+</ResponseField>
+
+<ResponseField name="className" type="string">
+  Additional CSS class names.
+</ResponseField>
+
+<ResponseField name="style" type="CSSProperties">
+  React inline styles object from `react` package.
+</ResponseField>
+
+<ResponseField name="testId" type="string">
+  Value for `data-testid` attribute.
+</ResponseField>
+
+---
+
+## LumidotVariant
+
+A union type representing all available color variants.
+
+```typescript
+type LumidotVariant = keyof typeof COLORS;
+```
+
+### Available Values
+
+```typescript
+"amber" | "blue" | "cyan" | "emerald" | "fuchsia" | "green" | 
+"indigo" | "lime" | "orange" | "pink" | "purple" | "red" | 
+"rose" | "sky" | "slate" | "teal" | "violet" | "white" | 
+"black" | "yellow"
+```
+
+Each variant corresponds to a predefined hex color in the `COLORS` constant. See [Constants](/api/constants#colors) for exact color values.
+
+---
+
+## LumidotPattern
+
+A union type representing all available animation patterns.
+
+```typescript
+type LumidotPattern = (typeof PATTERN_NAMES)[number];
+```
+
+### Available Values
+
+```typescript
+"solo-center" | "solo-tl" | "solo-br" | 
+"line-h-top" | "line-h-mid" | "line-h-bot" | 
+"line-v-left" | "line-v-mid" | "line-v-right" | 
+"line-diag-1" | "line-diag-2" | 
+"corners-only" | "corners-sync" | 
+"plus-hollow" | 
+"l-tl" | "l-tr" | "l-bl" | "l-br" | 
+"t-top" | "t-bot" | "t-left" | "t-right" | 
+"duo-h" | "duo-v" | "duo-diag" | 
+"frame" | "frame-sync" | 
+"sparse-1" | "sparse-2" | "sparse-3" | 
+"wave-lr" | "wave-rl" | "wave-tb" | "wave-bt" | 
+"spiral" | "all"
+```
+
+### Pattern Categories
+
+**Solo Patterns** - Single dot animations
+- `solo-center`: Center dot only
+- `solo-tl`: Top-left corner
+- `solo-br`: Bottom-right corner
+
+**Line Patterns** - Straight line animations
+- `line-h-top`, `line-h-mid`, `line-h-bot`: Horizontal lines
+- `line-v-left`, `line-v-mid`, `line-v-right`: Vertical lines
+- `line-diag-1`, `line-diag-2`: Diagonal lines
+
+**Corner Patterns**
+- `corners-only`: Corners animate in sequence
+- `corners-sync`: All corners animate together
+
+**Shape Patterns**
+- `plus-hollow`: Plus sign shape
+- `l-tl`, `l-tr`, `l-bl`, `l-br`: L-shapes in each corner
+- `t-top`, `t-bot`, `t-left`, `t-right`: T-shapes
+
+**Duo Patterns** - Two dots
+- `duo-h`: Horizontal pair
+- `duo-v`: Vertical pair
+- `duo-diag`: Diagonal pair
+
+**Frame Patterns**
+- `frame`: Perimeter animation in sequence
+- `frame-sync`: Perimeter animates together
+
+**Sparse Patterns** - Scattered dots
+- `sparse-1`, `sparse-2`, `sparse-3`: Various sparse patterns
+
+**Wave Patterns** - Cascading animations
+- `wave-lr`: Wave left to right
+- `wave-rl`: Wave right to left
+- `wave-tb`: Wave top to bottom
+- `wave-bt`: Wave bottom to top
+
+**Other**
+- `spiral`: Spiral animation
+- `all`: All dots animate
+
+---
+
+## LumidotDirection
+
+A union type representing animation direction for wave patterns.
+
+```typescript
+type LumidotDirection = "ltr" | "rtl" | "ttb" | "btt";
+```
+
+### Available Values
+
+<ResponseField name="ltr" type="string">
+  Left to right
+</ResponseField>
+
+<ResponseField name="rtl" type="string">
+  Right to left
+</ResponseField>
+
+<ResponseField name="ttb" type="string">
+  Top to bottom
+</ResponseField>
+
+<ResponseField name="btt" type="string">
+  Bottom to top
+</ResponseField>
+
+---
+
+## LumidotWaveDirection
+
+An internal type for wave-specific directions used by wave patterns.
+
+```typescript
+type LumidotWaveDirection = (typeof WAVE_DIRECTIONS)[keyof typeof WAVE_DIRECTIONS];
+```
+
+### Available Values
+
+```typescript
+"lr" | "rl" | "tb" | "bt"
+```
+
+This type is derived from the `WAVE_DIRECTIONS` constant and is used internally by the component to handle wave pattern animations. See [Constants](/api/constants#wave_directions) for the mapping.
+
+---
+
+## Import
+
+All types can be imported from the main package:
+
+```typescript
+import type { 
+  LumidotProps, 
+  LumidotVariant, 
+  LumidotPattern, 
+  LumidotDirection 
+} from 'lumidot';
+```
+
+Note: `LumidotWaveDirection` is not exported as it's only used internally.

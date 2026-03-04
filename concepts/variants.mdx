@@ -1,0 +1,321 @@
+---
+title: 'Variants'
+description: 'All 20 color variants available in Lumidot'
+---
+
+Lumidot provides 20 pre-defined color variants that control the dot color and glow. All variants are defined in the `COLORS` constant in `types.ts`.
+
+## Using Variants
+
+Set the `variant` prop to use any of the available colors:
+
+```tsx
+import { Lumidot } from 'lumidot';
+
+<Lumidot variant="blue" pattern="all" />
+```
+
+## Available Variants
+
+### Blue Family
+
+<CardGroup cols={2}>
+
+<Card title="blue" icon="circle" iconType="solid" color="#93c5fd">
+```tsx
+<Lumidot variant="blue" />
+```
+**Hex:** `#93c5fd`
+</Card>
+
+<Card title="sky" icon="circle" iconType="solid" color="#7dd3fc">
+```tsx
+<Lumidot variant="sky" />
+```
+**Hex:** `#7dd3fc`
+</Card>
+
+<Card title="cyan" icon="circle" iconType="solid" color="#67e8f9">
+```tsx
+<Lumidot variant="cyan" />
+```
+**Hex:** `#67e8f9`
+</Card>
+
+<Card title="indigo" icon="circle" iconType="solid" color="#a5b4fc">
+```tsx
+<Lumidot variant="indigo" />
+```
+**Hex:** `#a5b4fc`
+</Card>
+
+</CardGroup>
+
+### Green Family
+
+<CardGroup cols={2}>
+
+<Card title="green" icon="circle" iconType="solid" color="#86efac">
+```tsx
+<Lumidot variant="green" />
+```
+**Hex:** `#86efac`
+</Card>
+
+<Card title="emerald" icon="circle" iconType="solid" color="#6ee7b7">
+```tsx
+<Lumidot variant="emerald" />
+```
+**Hex:** `#6ee7b7`
+</Card>
+
+<Card title="teal" icon="circle" iconType="solid" color="#5eead4">
+```tsx
+<Lumidot variant="teal" />
+```
+**Hex:** `#5eead4`
+</Card>
+
+<Card title="lime" icon="circle" iconType="solid" color="#bef264">
+```tsx
+<Lumidot variant="lime" />
+```
+**Hex:** `#bef264`
+</Card>
+
+</CardGroup>
+
+### Pink & Purple Family
+
+<CardGroup cols={2}>
+
+<Card title="pink" icon="circle" iconType="solid" color="#f9a8d4">
+```tsx
+<Lumidot variant="pink" />
+```
+**Hex:** `#f9a8d4`
+</Card>
+
+<Card title="rose" icon="circle" iconType="solid" color="#fda4af">
+```tsx
+<Lumidot variant="rose" />
+```
+**Hex:** `#fda4af`
+</Card>
+
+<Card title="purple" icon="circle" iconType="solid" color="#d8b4fe">
+```tsx
+<Lumidot variant="purple" />
+```
+**Hex:** `#d8b4fe`
+</Card>
+
+<Card title="violet" icon="circle" iconType="solid" color="#c4b5fd">
+```tsx
+<Lumidot variant="violet" />
+```
+**Hex:** `#c4b5fd`
+</Card>
+
+<Card title="fuchsia" icon="circle" iconType="solid" color="#f0abfc">
+```tsx
+<Lumidot variant="fuchsia" />
+```
+**Hex:** `#f0abfc`
+</Card>
+
+</CardGroup>
+
+### Warm Colors
+
+<CardGroup cols={2}>
+
+<Card title="red" icon="circle" iconType="solid" color="#fca5a5">
+```tsx
+<Lumidot variant="red" />
+```
+**Hex:** `#fca5a5`
+</Card>
+
+<Card title="orange" icon="circle" iconType="solid" color="#fdba74">
+```tsx
+<Lumidot variant="orange" />
+```
+**Hex:** `#fdba74`
+</Card>
+
+<Card title="amber" icon="circle" iconType="solid" color="#fcd34d">
+```tsx
+<Lumidot variant="amber" />
+```
+**Hex:** `#fcd34d`
+</Card>
+
+<Card title="yellow" icon="circle" iconType="solid" color="#fde047">
+```tsx
+<Lumidot variant="yellow" />
+```
+**Hex:** `#fde047`
+</Card>
+
+</CardGroup>
+
+### Neutrals
+
+<CardGroup cols={2}>
+
+<Card title="white" icon="circle" iconType="solid" color="#ffffff">
+```tsx
+<Lumidot variant="white" />
+```
+**Hex:** `#ffffff`
+</Card>
+
+<Card title="black" icon="circle" iconType="solid" color="#000000">
+```tsx
+<Lumidot variant="black" />
+```
+**Hex:** `#000000`
+</Card>
+
+<Card title="slate" icon="circle" iconType="solid" color="#cbd5e1">
+```tsx
+<Lumidot variant="slate" />
+```
+**Hex:** `#cbd5e1`
+</Card>
+
+</CardGroup>
+
+## Color Constant
+
+All colors are defined in `types.ts`:
+
+```typescript
+export const COLORS = {
+  amber: '#fcd34d',
+  blue: '#93c5fd',
+  cyan: '#67e8f9',
+  emerald: '#6ee7b7',
+  fuchsia: '#f0abfc',
+  green: '#86efac',
+  indigo: '#a5b4fc',
+  lime: '#bef264',
+  orange: '#fdba74',
+  pink: '#f9a8d4',
+  purple: '#d8b4fe',
+  red: '#fca5a5',
+  rose: '#fda4af',
+  sky: '#7dd3fc',
+  slate: '#cbd5e1',
+  teal: '#5eead4',
+  violet: '#c4b5fd',
+  white: '#ffffff',
+  black: '#000000',
+  yellow: '#fde047',
+} as const;
+```
+
+## Type Definition
+
+```typescript
+export type LumidotVariant = keyof typeof COLORS;
+```
+
+This creates a union type of all valid color keys, providing full TypeScript autocomplete.
+
+## Glow Effect
+
+Each variant automatically includes a glow effect created by the `glowShadow` function in `index.tsx`:
+
+```typescript
+function glowShadow(glow: number, color: string): string {
+  if (glow <= 0) return 'none';
+  const bright = brighten(color);
+  return `0 0 ${glow * 0.4}px ${color}, 0 0 ${glow}px ${bright}60`;
+}
+```
+
+The glow consists of:
+1. Inner shadow using the base color
+2. Outer shadow using a brightened version of the color with 60% opacity
+
+### Brighten Function
+
+Colors are automatically brightened for the glow effect:
+
+```typescript
+function brighten(hex: string, amount = 0.5): string {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  const lift = (c: number) =>
+    Math.round(c + (255 - c) * amount)
+      .toString(16)
+      .padStart(2, '0');
+  return `#${lift(r)}${lift(g)}${lift(b)}`;
+}
+```
+
+This function lightens each RGB channel by 50% (default) toward white, creating a brighter version for the outer glow.
+
+## Customizing Glow Intensity
+
+Control the glow intensity with the `glow` prop:
+
+<CodeGroup>
+
+```tsx No Glow
+<Lumidot variant="blue" glow={0} />
+```
+
+```tsx Subtle Glow
+<Lumidot variant="emerald" glow={4} />
+```
+
+```tsx Default Glow
+<Lumidot variant="purple" glow={8} />
+```
+
+```tsx Intense Glow
+<Lumidot variant="fuchsia" glow={16} />
+```
+
+</CodeGroup>
+
+## Default Variant
+
+If no variant is specified, Lumidot defaults to `blue`:
+
+```tsx
+// These are equivalent
+<Lumidot />
+<Lumidot variant="blue" />
+```
+
+The default is set in the component's props:
+
+```typescript
+const Lumidot = React.forwardRef<HTMLSpanElement, LumidotProps>(
+  (
+    {
+      variant = 'blue',
+      // ... other props
+    },
+    ref,
+  ) => {
+    const color = COLORS[variant] ?? COLORS.blue;
+    // ...
+  },
+);
+```
+
+## Combining with Patterns
+
+Variants work with all patterns:
+
+```tsx
+<Lumidot variant="emerald" pattern="wave-lr" rows={3} cols={5} />
+<Lumidot variant="fuchsia" pattern="spiral" rows={4} cols={4} />
+<Lumidot variant="orange" pattern="corners-sync" rows={3} cols={3} />
+```
